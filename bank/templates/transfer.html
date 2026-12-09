@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Fund Transfer (Simulation)</h2>
+<small>From {{ acc.number }} · Balance ₹ {{ "{:,.2f}".format(acc.balance) }}</small>
+<form method="post">
+<input name="to_account" placeholder="Destination account (e.g. ACC1002)" required>
+<input name="amount" placeholder="Amount" required inputmode="decimal">
+<input name="note" placeholder="Note (optional)" maxlength="100">
+<button type="submit">Transfer</button></form></div>
+{% endblock %}

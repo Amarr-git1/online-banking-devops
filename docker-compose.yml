@@ -1,0 +1,10 @@
+services:
+  bank:
+    build: .
+    image: online-banking:latest
+    container_name: online-banking
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+    restart: unless-stopped

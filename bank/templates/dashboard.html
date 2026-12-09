@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Welcome, {{ acc.owner }}</h2>
+<small>Account: {{ acc.number }}</small>
+<div class="bal">₹ {{ "{:,.2f}".format(acc.balance) }}</div><small>Available balance</small></div>
+<div class="card"><h3>Transaction History</h3>
+{% if txns %}<table><tr><th>#</th><th>Date</th><th>Type</th><th>Account</th><th>Amount</th><th>Note</th></tr>
+{% for t in txns %}{% set out = t.from_account == acc.number %}
+<tr><td>{{ t.id }}</td><td>{{ t.timestamp }}</td><td>{{ "Debit" if out else "Credit" }}</td>
+<td>{{ t.to_account if out else t.from_account }}</td>
+<td class="{{ 'debit' if out else 'credit' }}">{{ "-" if out else "+" }}{{ t.amount }}</td><td>{{ t.note }}</td></tr>
+{% endfor %}</table>{% else %}<p>No transactions yet.</p>{% endif %}</div>
+{% endblock %}
